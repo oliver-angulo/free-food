@@ -14,14 +14,14 @@ class FakeResp:
 
 def test_active_queries_postgrest(monkeypatch):
     calls = []
-    monkeypatch.setenv("SUPABASE_SERVICE_ROLE_KEY", "k")
+    monkeypatch.setenv("SUPABASE_SERVICE_ROLE_KEY", "eyJk")
     monkeypatch.setattr(subscribers.requests, "get",
                         lambda url, headers, params, timeout: calls.append((url, headers, params)) or FakeResp([{"email": "a@gmail.com", "token": "t1"}]))
     subs = subscribers.active()
     assert subs[0].email == "a@gmail.com"
     url, headers, params = calls[0]
     assert url.endswith("/rest/v1/subscribers")
-    assert headers["Authorization"] == "Bearer k"
+    assert headers["Authorization"] == "Bearer eyJk" and headers["apikey"] == "eyJk"
     assert params["status"] == "eq.active"
     assert subs[0].unsubscribe_url.endswith("/functions/v1/subs/unsubscribe?token=t1")
 

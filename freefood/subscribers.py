@@ -32,7 +32,10 @@ class Subscriber:
 
 def _headers() -> dict:
     key = os.environ["SUPABASE_SERVICE_ROLE_KEY"].strip()
-    return {"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+    headers = {"apikey": key, "Content-Type": "application/json"}
+    if key.startswith("eyJ"):  # legacy JWT service_role key also goes in Authorization
+        headers["Authorization"] = f"Bearer {key}"
+    return headers
 
 
 def _get(params: dict) -> list[Subscriber]:
