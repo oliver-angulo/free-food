@@ -7,12 +7,13 @@ h1 span { box-shadow: inset 0 -0.35em 0 var(--gold); }
 .lead { color: var(--quiet); margin: 0 0 28px; }
 .signup { background: var(--card); border:1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 36px; }
 .signup p { margin: 0 0 12px; font-weight: 600; }
-.signup form { display:flex; gap:8px; flex-wrap: wrap; }
-.signup input[type=email] { flex:1 1 220px; font:inherit; padding:10px 12px; border:1px solid #cfc8b8; border-radius:8px; }
+.signup form { display:flex; gap:8px; }
+.signup input[type=email] { flex:1; min-width:0; font:inherit; padding:10px 12px; border:1px solid #cfc8b8; border-radius:8px; }
 .signup button { font:inherit; font-weight:600; padding:10px 18px; border:0; border-radius:8px; background:var(--ink); color:#fff; cursor:pointer; }
 .signup button:disabled { opacity:.6; cursor:wait; }
 .hp { position:absolute; left:-9999px; }
-.msg { margin:10px 0 0; font-size:.95rem; min-height:1.5em; }
+.msg { margin:10px 0 0; font-size:.95rem; }
+.msg:empty { display:none; }
 .msg.ok { color:#2d6a3e; } .msg.err { color:#a33; }
 .small { color: var(--quiet); font-size: .85rem; margin-top:8px; }
 h2 { font-size: 1.05rem; margin: 28px 0 10px; padding-bottom:6px; border-bottom: 1px solid var(--line); }
@@ -37,3 +38,24 @@ footer { margin-top: 48px; color: var(--quiet); font-size: .85rem; }
 .picker { position:absolute; left:50%; bottom:0; width:1px; height:1px; opacity:0; border:0; padding:0; pointer-events:none; }
 .toolbar { border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 4px; }
 .empty { padding: 24px 0; text-align:center; }
+.when { color: var(--ink); }
+.org { color: var(--quiet); font-size: .85rem; }
+.daynav { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 8px 0; }
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main { padding: 20px 16px 48px; }
+  h1 { font-size: 1.65rem; }
+  .lead { margin-bottom: 16px; font-size: .95rem; }
+  .signup { padding: 14px; margin-bottom: 18px; border-radius: 10px; }
+  .signup p { margin-bottom: 8px; font-size: .95rem; }
+  .signup input[type=email], .signup button { padding: 9px 11px; font-size: 16px; } /* 16px stops iOS zoom-on-focus */
+  .small { font-size: .78rem; }
+  .daynav > button { width: 40px; height: 40px; font-size: 1.1rem; flex: none; }
+  .dayname h2 { font-size: 1.15rem; }
+  .calbtn { margin-top: 4px; padding: 4px 10px; font-size: .8rem; }
+  .toolbar { font-size: .8rem; }
+  .event { padding: 9px 0 10px; }
+  .meta { font-size: .88rem; }
+  .quote { font-size: .85rem; }
+}

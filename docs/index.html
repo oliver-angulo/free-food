@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free food at Vanderbilt</title>
 <meta name="description" content="Every Vanderbilt event with free food this week, plus a daily 7 AM email.">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <main>
@@ -13,14 +13,14 @@
   <p class="lead">Campus events with free food, pulled from AnchorLink every morning.</p>
 
   <section class="signup">
-    <p>Get it in your inbox every morning at 7 AM.</p>
+    <p>Get it by email every morning at 7 AM</p>
     <form id="signup">
       <input type="email" name="email" placeholder="you@gmail.com" required autocomplete="email" aria-label="Email address">
       <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit">Subscribe</button>
     </form>
     <div class="msg" id="msg" role="status"></div>
-    <div class="small">Use a personal email; outside mail to Vanderbilt addresses often bounces. Unsubscribe anytime from any email.</div>
+    <div class="small">Use a personal email (Vanderbilt addresses often bounce outside mail). Unsubscribe anytime.</div>
   </section>
 
   <div class="daynav">
@@ -89,7 +89,8 @@ function render() {
     const when = e.end ? `${time(start)} to ${time(new Date(e.end))}` : time(start);
     const tag = e.confidence === "maybe" ? '<span class="tag">maybe</span>' : "";
     html += `<div class="event"><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>${tag}
-      <div class="meta">${esc(when)} · ${esc(e.location || "Location TBA")}${e.organization ? " · " + esc(e.organization) : ""}</div>
+      <div class="meta"><span class="when">${esc(when)}</span> · ${esc(e.location || "Location TBA")}</div>
+      ${e.organization ? `<div class="org">${esc(e.organization)}</div>` : ""}
       ${e.evidence ? `<div class="quote">“${esc(e.evidence)}”</div>` : ""}</div>`;
   }
   list.innerHTML = html;
