@@ -43,19 +43,25 @@ footer { margin-top: 48px; color: var(--quiet); font-size: .85rem; }
 .daynav { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 8px 0; }
 
 @media (max-width: 600px) {
-  body { font-size: 15px; }
-  main { padding: 20px 16px 48px; }
-  h1 { font-size: 1.65rem; }
-  .lead { margin-bottom: 16px; font-size: .95rem; }
-  .signup { padding: 14px; margin-bottom: 18px; border-radius: 10px; }
-  .signup p { margin-bottom: 8px; font-size: .95rem; }
-  .signup input[type=email], .signup button { padding: 9px 11px; font-size: 16px; } /* 16px stops iOS zoom-on-focus */
-  .small { font-size: .78rem; }
-  .daynav > button { width: 40px; height: 40px; font-size: 1.1rem; flex: none; }
-  .dayname h2 { font-size: 1.15rem; }
-  .calbtn { margin-top: 4px; padding: 4px 10px; font-size: .8rem; }
-  .toolbar { font-size: .8rem; }
-  .event { padding: 9px 0 10px; }
-  .meta { font-size: .88rem; }
-  .quote { font-size: .85rem; }
+  body { font-size: 15.5px; }
+  main { padding: 32px 24px 56px; }
+  h1 { font-size: 1.7rem; margin-bottom: 10px; }
+  .lead { margin-bottom: 24px; font-size: .97rem; }
+  .signup { padding: 18px; margin-bottom: 28px; border-radius: 12px; }
+  .signup p { margin-bottom: 12px; font-size: .97rem; }
+  .signup form { gap: 10px; }
+  .signup input[type=email], .signup button { padding: 10px 12px; font-size: 16px; } /* 16px stops iOS zoom-on-focus */
+  .small { font-size: .8rem; margin-top: 10px; line-height: 1.45; }
+  .daynav { padding: 12px 0; margin-top: 4px; }
+  .daynav > button { width: 42px; height: 42px; font-size: 1.1rem; flex: none; }
+  .dayname h2 { font-size: 1.2rem; }
+  .calbtn { margin-top: 6px; padding: 5px 12px; font-size: .82rem; }
+  .toolbar { font-size: .82rem; padding-bottom: 10px; margin-bottom: 8px; }
+  .event { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .event:last-child { border-bottom: 0; }
+  .event a { display: block; margin-bottom: 4px; line-height: 1.35; }
+  .meta { font-size: .9rem; line-height: 1.45; }
+  .org { margin-top: 2px; }
+  .quote { font-size: .87rem; margin-top: 6px; line-height: 1.45; }
+  footer { margin-top: 40px; line-height: 1.5; }
 }
