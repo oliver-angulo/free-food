@@ -1,0 +1,21 @@
+name: find free food (manual)
+
+# Run by hand from the Actions tab to see this week's list.
+# Phase 2 adds a daily 7 AM Central schedule and the email.
+on:
+  workflow_dispatch:
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m freefood --html digest.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: digest
+          path: digest.html
