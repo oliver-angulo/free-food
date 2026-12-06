@@ -4,16 +4,11 @@ from freefood.mailer import build_message
 from freefood.send_digest import right_cron_for_today
 
 
-def test_cron_slot_standard_time():
-    winter = datetime(2026, 12, 7, 13, 5, tzinfo=timezone.utc)  # CST, UTC-6
-    assert right_cron_for_today("0 13 * * *", winter)
-    assert not right_cron_for_today("0 12 * * *", winter)
-
-
-def test_cron_slot_daylight_time():
-    summer = datetime(2026, 9, 7, 12, 5, tzinfo=timezone.utc)  # CDT, UTC-5
-    assert right_cron_for_today("0 12 * * *", summer)
-    assert not right_cron_for_today("0 13 * * *", summer)
+def test_scheduled_run_sends_only_in_7am_hour():
+    assert right_cron_for_today("0 13 * * *", datetime(2026, 12, 7, 13, 5, tzinfo=timezone.utc))   # 7:05 CST
+    assert right_cron_for_today("0 12 * * *", datetime(2026, 9, 7, 12, 30, tzinfo=timezone.utc))   # 7:30 CDT
+    assert not right_cron_for_today("0 12 * * *", datetime(2026, 12, 7, 12, 5, tzinfo=timezone.utc))  # 6:05 CST
+    assert not right_cron_for_today("0 12 * * *", datetime(2026, 12, 6, 20, 13, tzinfo=timezone.utc))  # 8 hours late
 
 
 def test_manual_run_always_sends():

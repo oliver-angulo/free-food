@@ -15,6 +15,16 @@ Finds every Vanderbilt event with free food in the next week and (soon) emails a
 
 In a test week (Dec 6 to 12, 2026) AnchorLink had 170 events, 31 tagged Free Food, and about a dozen more with food that only the keyword pass caught.
 
+## Scheduling
+
+GitHub's own cron often runs hours late on small repos, so Supabase starts the jobs:
+
+- `pg_cron` calls the `subs` edge function during the 7 AM Central hour, which starts `daily.yml` through GitHub's API. A `digest_runs` row per day makes sure the digest goes out once.
+- A signup starts `confirmations.yml` right away, so the confirm email arrives in about a minute.
+- The GitHub cron lines stay as a backup.
+
+Needs a fine-grained GitHub token (Actions: read and write, this repo only) saved as the `GITHUB_TOKEN` edge function secret in Supabase.
+
 ## Run it
 
 ```bash

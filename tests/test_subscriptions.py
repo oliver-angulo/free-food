@@ -37,3 +37,20 @@ def test_confirmations_sent_then_marked(monkeypatch):
     assert sent[0]["To"] == "a@gmail.com"
     assert sub.confirm_url in sent[0].get_body(("plain",)).get_content()
     assert marked == [sub]
+
+
+def test_claim_digest_day(monkeypatch):
+    monkeypatch.setenv("SUPABASE_SERVICE_ROLE_KEY", "sb_secret_x")
+
+    class R:
+        def __init__(self, code):
+            self.status_code = code
+
+        def raise_for_status(self):
+            if self.status_code >= 400:
+                raise RuntimeError(self.status_code)
+
+    codes = iter([201, 409])
+    monkeypatch.setattr(subscribers.requests, "post", lambda url, headers, json, timeout: R(next(codes)))
+    assert subscribers.claim_digest_day("2026-12-07") is True
+    assert subscribers.claim_digest_day("2026-12-07") is False

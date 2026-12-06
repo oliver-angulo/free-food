@@ -29,16 +29,16 @@ log = logging.getLogger("send_digest")
 
 
 def right_cron_for_today(schedule: str | None, now: datetime) -> bool:
-    """GitHub cron runs in UTC, so the workflow fires at 12:00 and 13:00 UTC.
+    """Scheduled runs send only during the 7 AM Central hour.
 
-    7 AM Central is 12:00 UTC in daylight time and 13:00 UTC in standard
-    time. Only the run that matches today's offset sends.
+    GitHub's cron runs in UTC and is often hours late on small repos, so we
+    check the actual Central time rather than which cron line fired. Runs
+    started by hand or by Supabase (no SCHEDULE) always proceed; Supabase
+    does its own 7 AM check.
     """
-    if not schedule:  # started by hand
+    if not schedule:
         return True
-    utc_hour = int(schedule.split()[1])
-    offset_hours = -int(now.astimezone(CENTRAL).utcoffset().total_seconds() // 3600)
-    return utc_hour == 7 + offset_hours
+    return now.astimezone(CENTRAL).hour == 7
 
 
 def subject_for(events, now: datetime) -> str:
@@ -59,7 +59,7 @@ def main(argv: list[str] | None = None) -> int:
 
     now = datetime.now(timezone.utc)
     if not right_cron_for_today(os.environ.get("SCHEDULE"), now):
-        log.info("Not 7 AM Central for this cron slot; skipping.")
+        log.info("Scheduled run outside the 7 AM Central hour; skipping.")
         return 0
 
     # One AnchorLink pull a day: a week of events for the website,
@@ -100,7 +100,17 @@ def main(argv: list[str] | None = None) -> int:
     if not messages:
         log.error("No recipients: set DIGEST_TO or add subscribers")
         return 1
-    mailer.send(messages)
+    day = now.astimezone(CENTRAL).date().isoformat()
+    claimed = bool(os.environ.get("SUPABASE_SERVICE_ROLE_KEY"))
+    if claimed and not subscribers.claim_digest_day(day):
+        log.info("Today's digest already went out; not sending again.")
+        return 0
+    try:
+        mailer.send(messages)
+    except Exception:
+        if claimed:
+            subscribers.release_digest_day(day)
+        raise
     log.info("Sent %d email(s) (%d subscribers) with %d events", len(messages), len(subs), len(sure))
     return 0
 

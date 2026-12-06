@@ -58,3 +58,17 @@ def mark_confirmation_sent(sub: Subscriber) -> None:
                           params={"token": f"eq.{sub.token}"},
                           json={"confirm_sent_at": datetime.now(timezone.utc).isoformat()}, timeout=30)
     resp.raise_for_status()
+
+
+def claim_digest_day(day: str) -> bool:
+    """Record that today's digest is going out. False if it already went out."""
+    resp = requests.post(f"{SUPABASE_URL}/rest/v1/digest_runs", headers=_headers(), json={"day": day}, timeout=30)
+    if resp.status_code == 409:
+        return False
+    resp.raise_for_status()
+    return True
+
+
+def release_digest_day(day: str) -> None:
+    """Undo a claim after a failed send so a retry can go out."""
+    requests.delete(f"{SUPABASE_URL}/rest/v1/digest_runs", headers=_headers(), params={"day": f"eq.{day}"}, timeout=30)
