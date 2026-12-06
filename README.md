@@ -1,6 +1,8 @@
 # Vandy Free Food
 
-Finds every Vanderbilt event with free food in the next week and (soon) emails a daily digest to subscribers.
+Finds every Vanderbilt event with free food in the next week and emails a daily digest to subscribers.
+
+Live site: https://vandy-free-food.vercel.app
 
 ## How it works
 

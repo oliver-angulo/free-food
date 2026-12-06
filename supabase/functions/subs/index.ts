@@ -14,15 +14,16 @@
 // holds the Gmail credentials; this function never sends mail.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const SITE = "https://oliver-angulo.github.io/free-food";
+const SITE = "https://vandy-free-food.vercel.app";
+const ALLOWED_ORIGINS = ["https://vandy-free-food.vercel.app", "https://oliver-angulo.github.io"];
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const UUID_RE = /^[0-9a-f-]{36}$/i;
 const MAX_PENDING_PER_HOUR = 50;
 const REPO = "oliver-angulo/free-food";
 const WORKFLOWS: Record<string, string> = { daily: "daily.yml", confirmations: "confirmations.yml" };
 
-const cors = {
-  "Access-Control-Allow-Origin": "https://oliver-angulo.github.io",
+let cors: Record<string, string> = {
+  "Access-Control-Allow-Origin": ALLOWED_ORIGINS[0],
   "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
   "Access-Control-Allow-Headers": "content-type, authorization, apikey, x-client-info",
 };
@@ -136,6 +137,8 @@ async function unsubscribe(token: string): Promise<boolean> {
 }
 
 Deno.serve(async (req) => {
+  const origin = req.headers.get("origin") ?? "";
+  cors = { ...cors, "Access-Control-Allow-Origin": ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0], Vary: "Origin" };
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
   const url = new URL(req.url);
   const path = url.pathname.replace(/^.*\/subs/, "") || "/";

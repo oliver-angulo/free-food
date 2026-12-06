@@ -23,7 +23,7 @@ from .digest import CENTRAL, render_html, render_text, split
 from .finder import find_free_food
 from . import export_site, mailer, subscribers
 
-SITE_URL = "https://oliver-angulo.github.io/free-food/"
+SITE_URL = "https://vandy-free-food.vercel.app/"
 
 log = logging.getLogger("send_digest")
 

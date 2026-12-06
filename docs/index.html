@@ -111,7 +111,7 @@ document.addEventListener("keydown", ev => {
 current = clamp(current);
 render();
 
-fetch("events.json", { cache: "no-store" })
+fetch("https://raw.githubusercontent.com/oliver-angulo/free-food/main/docs/events.json", { cache: "no-store" })
   .then(r => r.ok ? r.json() : Promise.reject())
   .then(d => {
     data = d;
