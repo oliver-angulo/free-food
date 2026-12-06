@@ -2,5 +2,5 @@ __pycache__/
 *.pyc
 .venv/
 .env
-*.html
+/digest.html
 .pytest_cache/

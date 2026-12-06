@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free food at Vanderbilt</title>
+<meta name="description" content="Every Vanderbilt event with free food this week, plus a daily 7 AM email.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Free food at <span>Vanderbilt</span></h1>
+  <p class="lead">Every campus event with free food this week, pulled from AnchorLink and updated through the day.</p>
+
+  <section class="signup">
+    <p>Get it in your inbox every morning at 7 AM.</p>
+    <form id="signup">
+      <input type="email" name="email" placeholder="you@gmail.com" required autocomplete="email" aria-label="Email address">
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="msg" id="msg" role="status"></div>
+    <div class="small">Use a personal email; outside mail to Vanderbilt addresses often bounces. Unsubscribe anytime from any email.</div>
+  </section>
+
+  <div class="toolbar">
+    <span id="updated"></span>
+    <label><input type="checkbox" id="showMaybe"> show maybes</label>
+  </div>
+  <div id="list"><p class="meta">Loading this week's events…</p></div>
+
+  <footer>A student project, not an official Vanderbilt service. Food can run out, so go early.
+    <a href="https://github.com/oliver-angulo/free-food">Source on GitHub</a>.</footer>
+</main>
+<script>
+const API = "https://houmttwvilneyehwljmh.supabase.co/functions/v1/subs";
+const tz = "America/Chicago";
+const fmtDay = new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "long", month: "short", day: "numeric" });
+const fmtTime = new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", minute: "2-digit" });
+const time = d => fmtTime.format(d).replace(":00", "");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+let data = null;
+
+function render() {
+  const list = document.getElementById("list");
+  const showMaybe = document.getElementById("showMaybe").checked;
+  const now = Date.now();
+  const events = data.events.filter(e => (showMaybe || e.confidence !== "maybe") && Date.parse(e.end || e.start) > now);
+  if (!events.length) { list.innerHTML = '<p class="meta">Nothing with free food coming up. Check back later.</p>'; return; }
+  let html = "", lastDay = "";
+  for (const e of events) {
+    const start = new Date(e.start), day = fmtDay.format(start);
+    if (day !== lastDay) { html += `<h2>${esc(day)}</h2>`; lastDay = day; }
+    const when = e.end ? `${time(start)} to ${time(new Date(e.end))}` : time(start);
+    const tag = e.confidence === "maybe" ? '<span class="tag">maybe</span>' : "";
+    html += `<div class="event"><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>${tag}
+      <div class="meta">${esc(when)} · ${esc(e.location || "Location TBA")}${e.organization ? " · " + esc(e.organization) : ""}</div>
+      ${e.evidence ? `<div class="quote">“${esc(e.evidence)}”</div>` : ""}</div>`;
+  }
+  list.innerHTML = html;
+}
+
+fetch("events.json", { cache: "no-store" })
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(d => {
+    data = d;
+    document.getElementById("updated").textContent = "Updated " + fmtTime.format(new Date(d.updated)) + ", " + fmtDay.format(new Date(d.updated));
+    render();
+  })
+  .catch(() => { document.getElementById("list").innerHTML = '<p class="meta">Couldn\'t load events right now.</p>'; });
+document.getElementById("showMaybe").addEventListener("change", () => data && render());
+
+document.getElementById("signup").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const form = ev.target, msg = document.getElementById("msg"), btn = form.querySelector("button");
+  btn.disabled = true; msg.className = "msg"; msg.textContent = "";
+  try {
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: form.email.value, website: form.website.value }) });
+    const body = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(body.error || "Something went wrong. Try again.");
+    msg.className = "msg ok";
+    msg.textContent = "Almost done: check your email in a few minutes and click the confirm link (look in spam too).";
+    form.reset();
+  } catch (e) {
+    msg.className = "msg err"; msg.textContent = e.message;
+  } finally { btn.disabled = false; }
+});
+</script>
+</body>
+</html>
