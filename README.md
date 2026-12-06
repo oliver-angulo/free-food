@@ -2,7 +2,7 @@
 
 Finds every Vanderbilt event with free food in the next week and emails a daily digest to subscribers.
 
-Live site: https://vandy-free-food.vercel.app
+Live site: https://vandy-free-food.vercel.app (Vercel deploys `docs/` on every push to main)
 
 ## How it works
 
