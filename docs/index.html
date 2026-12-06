@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free food at Vanderbilt</title>
 <meta name="description" content="Every Vanderbilt event with free food this week, plus a daily 7 AM email.">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main>
@@ -25,7 +25,9 @@
 
   <div class="daynav">
     <button id="prev" aria-label="Previous day">&larr;</button>
-    <div class="dayname"><h2 id="dayTitle">Today</h2><input type="date" id="picker" aria-label="Pick a day"></div>
+    <div class="dayname"><h2 id="dayTitle">Today</h2>
+      <button type="button" id="calBtn" class="calbtn" aria-label="Change date"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Change date</button>
+      <input type="date" id="picker" class="picker" tabindex="-1" aria-hidden="true"></div>
     <button id="next" aria-label="Next day">&rarr;</button>
   </div>
   <div class="toolbar">
@@ -95,6 +97,10 @@ function render() {
 
 document.getElementById("prev").addEventListener("click", () => go(shiftKey(current, -1)));
 document.getElementById("next").addEventListener("click", () => go(shiftKey(current, 1)));
+document.getElementById("calBtn").addEventListener("click", () => {
+  const p = document.getElementById("picker");
+  try { p.showPicker(); } catch { p.focus(); p.click(); }
+});
 document.getElementById("picker").addEventListener("change", ev => ev.target.value && go(ev.target.value));
 document.addEventListener("keydown", ev => {
   if (ev.target.tagName === "INPUT") return;

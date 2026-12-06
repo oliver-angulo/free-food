@@ -31,6 +31,9 @@ footer { margin-top: 48px; color: var(--quiet); font-size: .85rem; }
 .daynav button:disabled { opacity:.3; cursor:default; }
 .dayname { text-align:center; }
 .dayname h2 { border:0; margin:0; padding:0; font-size:1.3rem; }
-.dayname input[type=date] { font:inherit; font-size:.85rem; color:var(--quiet); border:0; background:transparent; cursor:pointer; margin-top:2px; }
+.dayname { position: relative; }
+.calbtn { display:inline-flex; align-items:center; gap:6px; margin-top:6px; font:inherit; font-size:.85rem; font-weight:600; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:99px; padding:5px 12px; cursor:pointer; }
+.calbtn:hover { border-color: var(--gold); background:#fdf8ec; }
+.picker { position:absolute; left:50%; bottom:0; width:1px; height:1px; opacity:0; border:0; padding:0; pointer-events:none; }
 .toolbar { border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 4px; }
 .empty { padding: 24px 0; text-align:center; }
