@@ -69,13 +69,21 @@ def render_text(events: list[FoodEvent]) -> str:
     return "\n".join(out)
 
 
-def render_html(events: list[FoodEvent], *, unsubscribe_url: str | None = None) -> str:
+def _span(days: int) -> str:
+    if days == 1:
+        return "today"
+    if days == 2:
+        return "today and tomorrow"
+    return "in the next week" if days == 7 else f"in the next {days} days"
+
+
+def render_html(events: list[FoodEvent], *, unsubscribe_url: str | None = None, days: int = 7) -> str:
     esc = html.escape
     sure, maybe = split(events)
     parts = [
         '<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:620px;margin:auto;color:#1a1a1a">',
         f'<h2 style="margin-bottom:4px">Free food at Vanderbilt</h2>',
-        f'<p style="color:#555;margin-top:0">{len(sure)} events in the next week</p>',
+        f'<p style="color:#555;margin-top:0">{len(sure)} events {_span(days)}</p>',
     ]
     for day, items in _by_day(sure).items():
         parts.append(f'<h3 style="border-bottom:1px solid #ddd;padding-bottom:4px">{esc(day)}</h3>')

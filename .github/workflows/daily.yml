@@ -1,0 +1,25 @@
+name: daily digest
+
+on:
+  schedule:
+    # 7 AM Central: 12:00 UTC in daylight time, 13:00 UTC in standard time.
+    # The script sends only from the slot that matches today.
+    - cron: "0 12 * * *"
+    - cron: "0 13 * * *"
+  workflow_dispatch:
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m freefood.send_digest
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DIGEST_TO: ${{ secrets.DIGEST_TO }}

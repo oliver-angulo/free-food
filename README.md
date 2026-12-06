@@ -27,7 +27,7 @@ pytest -q                          # tests
 ## Roadmap
 
 - [x] Phase 1: AnchorLink fetcher + free food detector
-- [ ] Phase 2: daily 7 AM Central email (GitHub Actions + Gmail)
+- [x] Phase 2: daily 7 AM Central email (GitHub Actions + Gmail), needs secrets GMAIL_ADDRESS, GMAIL_APP_PASSWORD, DIGEST_TO
 - [ ] Phase 3: website with today's list, subscribe and unsubscribe
 - [ ] Phase 4: more sources (MyVU Events, department seminars)
 - [ ] Phase 5: smarter matching, same-day alerts, calendar feed
