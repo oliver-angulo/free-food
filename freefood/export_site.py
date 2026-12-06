@@ -33,15 +33,18 @@ def to_json(events, now: datetime) -> dict:
     }
 
 
+def write(events, now: datetime) -> None:
+    if not events:
+        logging.warning("No events found; leaving the old site file in place")
+        return
+    OUT.write_text(json.dumps(to_json(events, now), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    logging.info("Wrote %d events to %s", len(events), OUT)
+
+
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     now = datetime.now(timezone.utc)
-    events = find_free_food(days=7, now=now)
-    if not events:
-        logging.warning("No events found; leaving the old file in place")
-        return 0
-    OUT.write_text(json.dumps(to_json(events, now), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    logging.info("Wrote %d events to %s", len(events), OUT)
+    write(find_free_food(days=7, now=now), now)
     return 0
 
 

@@ -17,11 +17,11 @@ import argparse
 import logging
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from .digest import CENTRAL, render_html, render_text, split
 from .finder import find_free_food
-from . import mailer, subscribers
+from . import export_site, mailer, subscribers
 
 SITE_URL = "https://oliver-angulo.github.io/free-food/"
 
@@ -62,8 +62,13 @@ def main(argv: list[str] | None = None) -> int:
         log.info("Not 7 AM Central for this cron slot; skipping.")
         return 0
 
+    # One AnchorLink pull a day: a week of events for the website,
+    # and the first `days` of it for the email.
+    week = find_free_food(days=7, now=now)
+    if not args.dry_run:
+        export_site.write(week, now)
     days = int(os.environ.get("DIGEST_DAYS") or 2)
-    events = find_free_food(days=days, now=now)
+    events = [f for f in week if f.event.starts_at < now + timedelta(days=days)]
     sure, _ = split(events)
     if not sure:
         log.info("No free food found; no email today.")

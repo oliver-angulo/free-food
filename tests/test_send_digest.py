@@ -38,8 +38,9 @@ def test_dry_run_renders(monkeypatch, capsys):
 
     items = json.loads((Path(__file__).parent / "fixtures" / "anchorlink_page.json").read_text())["value"]
     found = select_food_events([parse_event(i) for i in items])
-    monkeypatch.setattr(send_digest, "find_free_food", lambda days, now: found)
+    monkeypatch.setattr(send_digest, "find_free_food", lambda days, now: found if days == 7 else [])
     monkeypatch.delenv("SCHEDULE", raising=False)
+    monkeypatch.setenv("DIGEST_DAYS", "100000")  # fixture dates are fixed; include them all
     assert send_digest.main(["--dry-run"]) == 0
     out = capsys.readouterr().out
     assert "Built From Zero" in out
