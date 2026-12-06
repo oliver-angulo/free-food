@@ -77,7 +77,8 @@ def _span(days: int) -> str:
     return "in the next week" if days == 7 else f"in the next {days} days"
 
 
-def render_html(events: list[FoodEvent], *, unsubscribe_url: str | None = None, days: int = 7) -> str:
+def render_html(events: list[FoodEvent], *, unsubscribe_url: str | None = None, days: int = 7,
+                site_url: str | None = None) -> str:
     esc = html.escape
     sure, maybe = split(events)
     parts = [
@@ -105,6 +106,8 @@ def render_html(events: list[FoodEvent], *, unsubscribe_url: str | None = None, 
             parts.append(f'<li>{esc(_day(e.starts_at))}, {esc(_time(e.starts_at))}: <a href="{esc(e.url)}">{esc(e.title)}</a> ({esc(f.match.reason)})</li>')
         parts.append("</ul>")
     parts.append('<p style="color:#888;font-size:12px;margin-top:28px">A student project, not an official Vanderbilt service. Food can run out, so go early.')
+    if site_url:
+        parts.append(f' <a href="{esc(site_url)}" style="color:#888">See the full week</a>.')
     if unsubscribe_url:
         parts.append(f' <a href="{esc(unsubscribe_url)}" style="color:#888">Unsubscribe</a>')
     parts.append("</p></div>")

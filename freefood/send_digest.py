@@ -5,7 +5,8 @@
 
 Environment:
   GMAIL_ADDRESS, GMAIL_APP_PASSWORD  sender (see mailer.py)
-  DIGEST_TO      comma-separated recipients (phase 2: just Oliver)
+  DIGEST_TO      comma-separated owner recipients (always get the email)
+  SUPABASE_SERVICE_ROLE_KEY  reads confirmed subscribers
   DIGEST_DAYS    days to cover, default 2 (today and tomorrow)
   SCHEDULE       the cron line that started the run, set by GitHub Actions
 """
@@ -20,7 +21,9 @@ from datetime import datetime, timezone
 
 from .digest import CENTRAL, render_html, render_text, split
 from .finder import find_free_food
-from . import mailer
+from . import mailer, subscribers
+
+SITE_URL = "https://oliver-angulo.github.io/free-food/"
 
 log = logging.getLogger("send_digest")
 
@@ -72,16 +75,29 @@ def main(argv: list[str] | None = None) -> int:
         print(subject, "\n", text, sep="")
         return 0
 
-    recipients = [r.strip() for r in os.environ.get("DIGEST_TO", "").split(",") if r.strip()]
-    if not recipients:
-        log.error("DIGEST_TO is empty")
+    owners = [r.strip() for r in os.environ.get("DIGEST_TO", "").split(",") if r.strip()]
+    subs = subscribers.active() if os.environ.get("SUPABASE_SERVICE_ROLE_KEY") else []
+    sender = mailer.sender_address()
+    messages, seen = [], set()
+    for addr in owners:
+        if addr.lower() not in seen:
+            seen.add(addr.lower())
+            messages.append(mailer.build_message(sender=sender, to=addr, subject=subject, text=text,
+                                                 html=render_html(events, days=days, site_url=SITE_URL)))
+    for sub in subs:
+        if sub.email.lower() in seen:
+            continue
+        seen.add(sub.email.lower())
+        sub_text = f"{text}\n\nUnsubscribe: {sub.unsubscribe_url}"
+        sub_html = render_html(events, days=days, unsubscribe_url=sub.unsubscribe_url, site_url=SITE_URL)
+        messages.append(mailer.build_message(sender=sender, to=sub.email, subject=subject, text=sub_text,
+                                             html=sub_html, unsubscribe_url=sub.unsubscribe_url))
+    if not messages:
+        log.error("No recipients: set DIGEST_TO or add subscribers")
         return 1
-    sender = os.environ.get("GMAIL_ADDRESS", "").strip()
-    messages = [mailer.build_message(sender=sender, to=r, subject=subject, text=text, html=html) for r in recipients]
     mailer.send(messages)
-    log.info("Sent %d email(s) with %d events", len(messages), len(sure))
+    log.info("Sent %d email(s) (%d subscribers) with %d events", len(messages), len(subs), len(sure))
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
