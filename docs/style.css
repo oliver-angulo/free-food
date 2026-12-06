@@ -41,9 +41,8 @@ footer { margin-top: 48px; color: var(--quiet); font-size: .85rem; }
 .when { color: var(--ink); }
 .org { color: var(--quiet); font-size: .85rem; }
 .daynav { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 8px 0; }
-.daynav.stuck { box-shadow: 0 1px 0 var(--line); padding-top: calc(8px + env(safe-area-inset-top)); }
-/* full-width solid strip behind the stuck bar, reaching up past the top of the screen */
-.daynav.stuck::before { content: ""; position: absolute; z-index: -1; left: -50vw; right: -50vw; top: -100px; bottom: 0; background: var(--bg); }
+/* when stuck: hairline below, plus a solid background-colored shadow that fills the sides and the area above (status bar) */
+.daynav.stuck { box-shadow: 0 1px 0 var(--line), 0 -100px 0 100px var(--bg); padding-top: calc(8px + env(safe-area-inset-top)); }
 .title a { margin-right: 6px; }
 .title .tag { margin-left: 0; white-space: nowrap; }
 
