@@ -50,7 +50,7 @@ footer { margin-top: 48px; color: var(--quiet); font-size: .85rem; }
 @media (max-width: 600px) {
   body { font-size: 15.5px; }
   main { padding: calc(28px + env(safe-area-inset-top)) 24px 56px; }
-  h1 { font-size: 1.95rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
+  h1 { font-size: 1.72rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
   .lead { margin-bottom: 22px; font-size: .95rem; }
   .signup { padding: 16px; margin-bottom: 24px; border-radius: 12px; }
   .signup p { margin-bottom: 10px; font-size: .95rem; }
