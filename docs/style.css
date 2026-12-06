@@ -43,6 +43,10 @@ footer { margin-top: 48px; color: var(--quiet); font-size: .85rem; }
 .daynav { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 8px 0; }
 /* when stuck: hairline below, plus a solid background-colored shadow that fills the sides and the area above (status bar) */
 .daynav.stuck { box-shadow: 0 1px 0 var(--line), 0 -100px 0 100px var(--bg); padding-top: calc(8px + env(safe-area-inset-top)); }
+/* full-width fixed strip at the very top: covers the status-bar area on iPhones and
+   gives Safari a solid top-edge color to tint its bar with, so scrolled text never shows there */
+.topcover { position: fixed; top: 0; left: 0; right: 0; height: calc(env(safe-area-inset-top) + 2px); background: var(--bg); z-index: 5; pointer-events: none; }
+.topcover::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 200px; background: var(--bg); }
 .title a { margin-right: 6px; }
 .title .tag { margin-left: 0; white-space: nowrap; }
 
