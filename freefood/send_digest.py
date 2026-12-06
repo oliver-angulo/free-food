@@ -76,7 +76,7 @@ def main(argv: list[str] | None = None) -> int:
     if not recipients:
         log.error("DIGEST_TO is empty")
         return 1
-    sender = os.environ["GMAIL_ADDRESS"]
+    sender = os.environ.get("GMAIL_ADDRESS", "").strip()
     messages = [mailer.build_message(sender=sender, to=r, subject=subject, text=text, html=html) for r in recipients]
     mailer.send(messages)
     log.info("Sent %d email(s) with %d events", len(messages), len(sure))
