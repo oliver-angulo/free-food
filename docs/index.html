@@ -10,7 +10,7 @@
 <body>
 <main>
   <h1>Free food at <span>Vanderbilt</span></h1>
-  <p class="lead">Every campus event with free food this week, pulled from AnchorLink and updated through the day.</p>
+  <p class="lead">Campus events with free food, pulled from AnchorLink and updated through the day.</p>
 
   <section class="signup">
     <p>Get it in your inbox every morning at 7 AM.</p>
@@ -23,6 +23,11 @@
     <div class="small">Use a personal email; outside mail to Vanderbilt addresses often bounces. Unsubscribe anytime from any email.</div>
   </section>
 
+  <div class="daynav">
+    <button id="prev" aria-label="Previous day">&larr;</button>
+    <div class="dayname"><h2 id="dayTitle">Today</h2><input type="date" id="picker" aria-label="Pick a day"></div>
+    <button id="next" aria-label="Next day">&rarr;</button>
+  </div>
   <div class="toolbar">
     <span id="updated"></span>
     <label><input type="checkbox" id="showMaybe"> show maybes</label>
@@ -41,17 +46,44 @@ const time = d => fmtTime.format(d).replace(":00", "");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 let data = null;
+const fmtKey = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" });
+const dayKey = d => fmtKey.format(d);                       // "2026-12-07" in Central time
+const shiftKey = (key, n) => { const d = new Date(key + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const keyLabel = key => fmtDay.format(new Date(key + "T12:00:00-06:00"));
+const today = dayKey(new Date());
+const lastDay = shiftKey(today, 6);                         // the site holds one week of events
+let current = /^#\d{4}-\d{2}-\d{2}$/.test(location.hash) ? location.hash.slice(1) : today;
+
+function clamp(key) { return key < today ? today : key > lastDay ? lastDay : key; }
+
+function go(key) {
+  current = clamp(key);
+  history.replaceState(null, "", current === today ? location.pathname : "#" + current);
+  render();
+}
 
 function render() {
+  const picker = document.getElementById("picker");
+  picker.min = today; picker.max = lastDay; picker.value = current;
+  document.getElementById("prev").disabled = current <= today;
+  document.getElementById("next").disabled = current >= lastDay;
+  const diff = Math.round((Date.parse(current) - Date.parse(today)) / 864e5);
+  document.getElementById("dayTitle").textContent =
+    diff === 0 ? "Today, " + keyLabel(current).split(", ")[1] : diff === 1 ? "Tomorrow, " + keyLabel(current).split(", ")[1] : keyLabel(current);
+
   const list = document.getElementById("list");
+  if (!data) return;
   const showMaybe = document.getElementById("showMaybe").checked;
   const now = Date.now();
-  const events = data.events.filter(e => (showMaybe || e.confidence !== "maybe") && Date.parse(e.end || e.start) > now);
-  if (!events.length) { list.innerHTML = '<p class="meta">Nothing with free food coming up. Check back later.</p>'; return; }
-  let html = "", lastDay = "";
+  const events = data.events.filter(e => dayKey(new Date(e.start)) === current
+    && (showMaybe || e.confidence !== "maybe") && Date.parse(e.end || e.start) > now);
+  if (!events.length) {
+    list.innerHTML = `<p class="meta empty">No free food found ${diff === 0 ? "for the rest of today" : "this day"}.</p>`;
+    return;
+  }
+  let html = "";
   for (const e of events) {
-    const start = new Date(e.start), day = fmtDay.format(start);
-    if (day !== lastDay) { html += `<h2>${esc(day)}</h2>`; lastDay = day; }
+    const start = new Date(e.start);
     const when = e.end ? `${time(start)} to ${time(new Date(e.end))}` : time(start);
     const tag = e.confidence === "maybe" ? '<span class="tag">maybe</span>' : "";
     html += `<div class="event"><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>${tag}
@@ -61,6 +93,17 @@ function render() {
   list.innerHTML = html;
 }
 
+document.getElementById("prev").addEventListener("click", () => go(shiftKey(current, -1)));
+document.getElementById("next").addEventListener("click", () => go(shiftKey(current, 1)));
+document.getElementById("picker").addEventListener("change", ev => ev.target.value && go(ev.target.value));
+document.addEventListener("keydown", ev => {
+  if (ev.target.tagName === "INPUT") return;
+  if (ev.key === "ArrowLeft") go(shiftKey(current, -1));
+  if (ev.key === "ArrowRight") go(shiftKey(current, 1));
+});
+current = clamp(current);
+render();
+
 fetch("events.json", { cache: "no-store" })
   .then(r => r.ok ? r.json() : Promise.reject())
   .then(d => {
@@ -69,7 +112,7 @@ fetch("events.json", { cache: "no-store" })
     render();
   })
   .catch(() => { document.getElementById("list").innerHTML = '<p class="meta">Couldn\'t load events right now.</p>'; });
-document.getElementById("showMaybe").addEventListener("change", () => data && render());
+document.getElementById("showMaybe").addEventListener("change", render);
 
 document.getElementById("signup").addEventListener("submit", async ev => {
   ev.preventDefault();
