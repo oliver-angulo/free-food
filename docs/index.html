@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7">
 <title>Free food at Vanderbilt</title>
 <meta name="description" content="Every Vanderbilt event with free food this week, plus a daily 7 AM email.">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <main>
@@ -23,7 +24,8 @@
     <div class="small">Use a personal email (Vanderbilt addresses often bounce outside mail). Unsubscribe anytime.</div>
   </section>
 
-  <div class="daynav">
+  <div id="navSentinel"></div>
+  <div class="daynav" id="daynav">
     <button id="prev" aria-label="Previous day">&larr;</button>
     <div class="dayname"><h2 id="dayTitle">Today</h2>
       <button type="button" id="calBtn" class="calbtn" aria-label="Change date"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Change date</button>
@@ -88,10 +90,11 @@ function render() {
     const start = new Date(e.start);
     const when = e.end ? `${time(start)} to ${time(new Date(e.end))}` : time(start);
     const tag = e.confidence === "maybe" ? '<span class="tag">maybe</span>' : "";
-    html += `<div class="event"><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>${tag}
+    const quote = (e.evidence || "").replace(/^[\s\-\u2022*]+/, "");
+    html += `<div class="event"><div class="title"><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>${tag}</div>
       <div class="meta"><span class="when">${esc(when)}</span> · ${esc(e.location || "Location TBA")}</div>
       ${e.organization ? `<div class="org">${esc(e.organization)}</div>` : ""}
-      ${e.evidence ? `<div class="quote">“${esc(e.evidence)}”</div>` : ""}</div>`;
+      ${quote ? `<div class="quote">“${esc(quote)}”</div>` : ""}</div>`;
   }
   list.innerHTML = html;
 }
@@ -110,6 +113,11 @@ document.addEventListener("keydown", ev => {
 });
 current = clamp(current);
 render();
+
+// Mark the day switcher as stuck so it can paint a solid strip above itself
+// (covers the gap under the phone's status bar while scrolling).
+new IntersectionObserver(([e]) => document.getElementById("daynav").classList.toggle("stuck", !e.isIntersecting))
+  .observe(document.getElementById("navSentinel"));
 
 fetch("https://raw.githubusercontent.com/oliver-angulo/free-food/main/docs/events.json", { cache: "no-store" })
   .then(r => r.ok ? r.json() : Promise.reject())
