@@ -1,83 +1,6 @@
 {
- "updated": "2026-12-06T06:52:57+00:00",
+ "updated": "2026-12-07T13:02:12+00:00",
  "events": [
-  {
-   "title": "Donuts and Destress",
-   "start": "2026-12-06T17:00:00+00:00",
-   "end": "2026-12-06T18:00:00+00:00",
-   "location": "Zeppos 2",
-   "organization": "Nicholas S. Zeppos Residential College",
-   "url": "https://anchorlink.vanderbilt.edu/event/12957506",
-   "confidence": "likely",
-   "reason": "\"Donuts\" in the event name",
-   "evidence": ""
-  },
-  {
-   "title": "GEF Fellows Meet-Up",
-   "start": "2026-12-06T18:00:00+00:00",
-   "end": "2026-12-06T19:00:00+00:00",
-   "location": "VCL Satellite in Rothschild College",
-   "organization": "Vanderbilt Center for Languages",
-   "url": "https://anchorlink.vanderbilt.edu/event/12713497",
-   "confidence": "likely",
-   "reason": "mentions \"good food\"",
-   "evidence": "Catch up with other GEF Fellows at the VCL Satellite in Rothschild College over good food!"
-  },
-  {
-   "title": "Wingstop and Games",
-   "start": "2026-12-06T23:30:00+00:00",
-   "end": "2026-12-07T01:00:00+00:00",
-   "location": "Rothschild Game Room",
-   "organization": "Rothschild College",
-   "url": "https://anchorlink.vanderbilt.edu/event/12955928",
-   "confidence": "likely",
-   "reason": "\"Wingstop\" in the event name",
-   "evidence": ""
-  },
-  {
-   "title": "Chanukah on Commons!",
-   "start": "2026-12-07T00:00:00+00:00",
-   "end": "2026-12-07T02:00:00+00:00",
-   "location": "Commons Center Lobby",
-   "organization": "Vanderbilt Chabad Jewish Student Group",
-   "url": "https://anchorlink.vanderbilt.edu/event/13008153",
-   "confidence": "likely",
-   "reason": "mentions \"enjoy Chanukah treats\"",
-   "evidence": "Join us to light your own menorah and enjoy Chanukah treats!"
-  },
-  {
-   "title": "Built From Zero: A pitch night with Campus Venture Studio, live from Nashville",
-   "start": "2026-12-07T00:00:00+00:00",
-   "end": "2026-12-07T01:30:00+00:00",
-   "location": "Sherred 101",
-   "organization": "Vanderbilt University - New York City",
-   "url": "https://anchorlink.vanderbilt.edu/event/13017139",
-   "confidence": "likely",
-   "reason": "mentions \"Pizza will be provided\"",
-   "evidence": "- Pizza will be provided"
-  },
-  {
-   "title": "Sfinge Sunday",
-   "start": "2026-12-07T00:00:00+00:00",
-   "end": "2026-12-07T01:00:00+00:00",
-   "location": "Hillel",
-   "organization": "Vanderbilt Hillel",
-   "url": "https://anchorlink.vanderbilt.edu/event/13013032",
-   "confidence": "maybe",
-   "reason": "mentions \"donut\"",
-   "evidence": "Join Hillel to make Sfinge, a Moroccan-style donut for Hanukkah!"
-  },
-  {
-   "title": "De-stress for Finals: Squishies and Crafts",
-   "start": "2026-12-07T01:30:00+00:00",
-   "end": "2026-12-07T02:30:00+00:00",
-   "location": "Murray Floor 5 Common Room",
-   "organization": "Murray House",
-   "url": "https://anchorlink.vanderbilt.edu/event/12977008",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
   {
    "title": "The Death of Stalin Discussion Night",
    "start": "2026-12-07T22:00:00+00:00",
@@ -547,6 +470,17 @@
    "location": "Blakemore House Lobby",
    "organization": "Blakemore House",
    "url": "https://anchorlink.vanderbilt.edu/event/12955838",
+   "confidence": "confirmed",
+   "reason": "Free Food perk on AnchorLink",
+   "evidence": ""
+  },
+  {
+   "title": "VU-NYC Winter Soiree",
+   "start": "2026-12-13T23:00:00+00:00",
+   "end": "2026-12-14T01:00:00+00:00",
+   "location": "Keller Student Center",
+   "organization": "Vanderbilt University - New York City",
+   "url": "https://anchorlink.vanderbilt.edu/event/13016573",
    "confidence": "confirmed",
    "reason": "Free Food perk on AnchorLink",
    "evidence": ""
