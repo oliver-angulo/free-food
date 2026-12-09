@@ -1,28 +1,6 @@
 {
- "updated": "2026-12-08T13:02:10+00:00",
+ "updated": "2026-12-09T13:02:14+00:00",
  "events": [
-  {
-   "title": "Donut Stress",
-   "start": "2026-12-08T18:00:00+00:00",
-   "end": "2026-12-08T20:00:00+00:00",
-   "location": "FGH Atrium",
-   "organization": "Engineering Council",
-   "url": "https://anchorlink.vanderbilt.edu/event/13015680",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
-  {
-   "title": "Academic Wellbeing Drop-In",
-   "start": "2026-12-08T18:00:00+00:00",
-   "end": "2026-12-08T20:00:00+00:00",
-   "location": "Center for Student Wellbeing Classroom",
-   "organization": "Center for Student Wellbeing & Student Care Network & Arts and Sciences: Beyond The Core",
-   "url": "https://anchorlink.vanderbilt.edu/event/12514632",
-   "confidence": "maybe",
-   "reason": "mentions \"Cookies\"",
-   "evidence": "Wednesdays include Cookies & Confidence, where students can trade the story of a recent win for a cookie."
-  },
   {
    "title": "Spring HEAL VU x HHPH De stress event",
    "start": "2026-12-09T00:00:00+00:00",
@@ -30,83 +8,6 @@
    "location": "alumni 202",
    "organization": "HEAL VU & Hip Hop Public Health",
    "url": "https://anchorlink.vanderbilt.edu/event/13014248",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
-  {
-   "title": "ASME GBM Destress Event",
-   "start": "2026-12-09T00:00:00+00:00",
-   "end": "2026-12-09T01:00:00+00:00",
-   "location": "FGH 110",
-   "organization": "American Society of Mechanical Engineers",
-   "url": "https://anchorlink.vanderbilt.edu/event/12963704",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
-  {
-   "title": "Commons Cup: Trivia Tournament #1",
-   "start": "2026-12-09T00:30:00+00:00",
-   "end": "2026-12-09T02:00:00+00:00",
-   "location": "Commons Center Multi-Purpose Room (235/237)",
-   "organization": "The Ingram Commons",
-   "url": "https://anchorlink.vanderbilt.edu/event/12991235",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
-  {
-   "title": "Pups and Cups",
-   "start": "2026-12-09T00:30:00+00:00",
-   "end": "2026-12-09T01:30:00+00:00",
-   "location": "Multicultural Community Space",
-   "organization": "Vanderbilt Alliance on Disability and Condition",
-   "url": "https://anchorlink.vanderbilt.edu/event/13018684",
-   "confidence": "maybe",
-   "reason": "mentions \"hot chocolate\"",
-   "evidence": "We will also have hot chocolate/cider, Nothing Bundt Cakes, Canes, and Air Dry Clay!"
-  },
-  {
-   "title": "Games & Bites",
-   "start": "2026-12-09T01:30:00+00:00",
-   "end": "2026-12-09T02:30:00+00:00",
-   "location": "Keller Student Center",
-   "organization": "Vanderbilt University - New York City",
-   "url": "https://anchorlink.vanderbilt.edu/event/13016653",
-   "confidence": "likely",
-   "reason": "mentions \"Enjoy delicious Asian fusion food\"",
-   "evidence": "Enjoy delicious Asian fusion food, unwind with friends, and recharge before finals."
-  },
-  {
-   "title": "Gillette Junction",
-   "start": "2026-12-09T02:00:00+00:00",
-   "end": "2026-12-09T03:00:00+00:00",
-   "location": "Gillette Common Area (107)",
-   "organization": "Gillette House",
-   "url": "https://anchorlink.vanderbilt.edu/event/12703011",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
-  {
-   "title": "West Quest",
-   "start": "2026-12-09T02:00:00+00:00",
-   "end": "2026-12-09T03:00:00+00:00",
-   "location": "West House",
-   "organization": "West House",
-   "url": "https://anchorlink.vanderbilt.edu/event/12652379",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
-  {
-   "title": "Sutherland Salon",
-   "start": "2026-12-09T02:00:00+00:00",
-   "end": "2026-12-09T03:00:00+00:00",
-   "location": "Sutherland Lobby",
-   "organization": "Sutherland House",
-   "url": "https://anchorlink.vanderbilt.edu/event/12680912",
    "confidence": "confirmed",
    "reason": "Free Food perk on AnchorLink",
    "evidence": ""
@@ -398,6 +299,17 @@
    "evidence": ""
   },
   {
+   "title": "Donuts and Destress",
+   "start": "2026-12-11T22:00:00+00:00",
+   "end": "2026-12-11T23:00:00+00:00",
+   "location": "Zeppos 2",
+   "organization": "Nicholas S. Zeppos Residential College",
+   "url": "https://anchorlink.vanderbilt.edu/event/12957506",
+   "confidence": "likely",
+   "reason": "\"Donuts\" in the event name",
+   "evidence": ""
+  },
+  {
    "title": "VU-NYC Winter Soiree",
    "start": "2026-12-13T23:00:00+00:00",
    "end": "2026-12-14T01:00:00+00:00",
@@ -429,6 +341,17 @@
    "confidence": "maybe",
    "reason": "mentions \"coffee\"",
    "evidence": "Practice your Portuguese with Professor Benjamin Legg in Furman Hall with coffee and snacks."
+  },
+  {
+   "title": "Warm Winter Snacks",
+   "start": "2026-12-15T22:30:00+00:00",
+   "end": "2026-12-16T00:00:00+00:00",
+   "location": "Central Library 4th Floor Lobby",
+   "organization": "Vanderbilt University Libraries",
+   "url": "https://anchorlink.vanderbilt.edu/event/13014534",
+   "confidence": "confirmed",
+   "reason": "Free Food perk on AnchorLink",
+   "evidence": ""
   }
  ]
 }
