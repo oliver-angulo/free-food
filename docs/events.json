@@ -1,248 +1,6 @@
 {
- "updated": "2026-12-09T13:02:14+00:00",
+ "updated": "2026-12-10T13:02:19+00:00",
  "events": [
-  {
-   "title": "Spring HEAL VU x HHPH De stress event",
-   "start": "2026-12-09T00:00:00+00:00",
-   "end": "2026-12-10T02:00:00+00:00",
-   "location": "alumni 202",
-   "organization": "HEAL VU & Hip Hop Public Health",
-   "url": "https://anchorlink.vanderbilt.edu/event/13014248",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
-  {
-   "title": "CSRL Cares",
-   "start": "2026-12-09T16:00:00+00:00",
-   "end": "2026-12-09T18:00:00+00:00",
-   "location": "Center for Spiritual and Religious Life",
-   "organization": "Center for Spiritual and Religious Life",
-   "url": "https://anchorlink.vanderbilt.edu/event/12993457",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
-  {
-   "title": "Peabody Council Thrift",
-   "start": "2026-12-09T18:00:00+00:00",
-   "end": "2026-12-09T19:30:00+00:00",
-   "location": "Community Event Space",
-   "organization": "Peabody Council",
-   "url": "https://anchorlink.vanderbilt.edu/event/13009418",
-   "confidence": "likely",
-   "reason": "mentions \"enjoy Chick-fil-A\"",
-   "evidence": "Browse gently used clothing donated by fellow Vanderbilt students, refresh your wardrobe, and enjoy Chick-fil-A."
-  },
-  {
-   "title": "Academic Wellbeing Drop-In",
-   "start": "2026-12-09T18:00:00+00:00",
-   "end": "2026-12-09T20:00:00+00:00",
-   "location": "Center for Student Wellbeing Classroom",
-   "organization": "Center for Student Wellbeing & Student Care Network & Arts and Sciences: Beyond The Core",
-   "url": "https://anchorlink.vanderbilt.edu/event/12514613",
-   "confidence": "maybe",
-   "reason": "mentions \"Cookies\"",
-   "evidence": "Wednesdays include Cookies & Confidence, where students can trade the story of a recent win for a cookie."
-  },
-  {
-   "title": "End of Semester Party",
-   "start": "2026-12-09T18:15:00+00:00",
-   "end": "2026-12-09T19:15:00+00:00",
-   "location": "Biostatistics Department Large Classroom",
-   "organization": "Vanderbilt Biostatistics Graduate Student Association",
-   "url": "https://anchorlink.vanderbilt.edu/event/13003870",
-   "confidence": "maybe",
-   "reason": "mentions \"cookie\"",
-   "evidence": "Activities include gift exchange and cookie decoration."
-  },
-  {
-   "title": "Canterbury Cafe Hours!",
-   "start": "2026-12-09T19:00:00+00:00",
-   "end": "2026-12-09T20:30:00+00:00",
-   "location": "St. Augustine's A-Frame",
-   "organization": "Canterbury CIRCLE (Christians of Interdenominational faith Realizing a Community of Love and Equality)",
-   "url": "https://anchorlink.vanderbilt.edu/event/12576900",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
-  {
-   "title": "Graduate Social",
-   "start": "2026-12-09T20:30:00+00:00",
-   "end": "2026-12-09T21:45:00+00:00",
-   "location": "saratt",
-   "organization": "Peabody APIDA (Asian Pacific Islander Desi American)",
-   "url": "https://anchorlink.vanderbilt.edu/event/13018549",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
-  {
-   "title": "Reading Day Social",
-   "start": "2026-12-09T22:00:00+00:00",
-   "end": "2026-12-09T23:00:00+00:00",
-   "location": "Calhoun 104",
-   "organization": "BridgeVU",
-   "url": "https://anchorlink.vanderbilt.edu/event/12996333",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
-  {
-   "title": "Singing for De-Stressing",
-   "start": "2026-12-09T22:00:00+00:00",
-   "end": "2026-12-10T00:00:00+00:00",
-   "location": "Central Library Community Room",
-   "organization": "Vanderbilt University Libraries & Blair School of Music",
-   "url": "https://anchorlink.vanderbilt.edu/event/12980586",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
-  {
-   "title": "Vandy Wesley Dinner and Discussion",
-   "start": "2026-12-10T00:00:00+00:00",
-   "end": "2026-12-10T01:30:00+00:00",
-   "location": "West End UMC",
-   "organization": "Wesley Fellowship",
-   "url": "https://anchorlink.vanderbilt.edu/event/12620670",
-   "confidence": "likely",
-   "reason": "mentions \"free food\"",
-   "evidence": "Join us for free food and faith discussion!"
-  },
-  {
-   "title": "Dinner with Kellogg Mathie: Share Your Internship Experience",
-   "start": "2026-12-10T00:00:00+00:00",
-   "end": "2026-12-10T02:00:00+00:00",
-   "location": "Don Giovanni",
-   "organization": "Vanderbilt University - New York City",
-   "url": "https://anchorlink.vanderbilt.edu/event/13004276",
-   "confidence": "likely",
-   "reason": "\"Dinner\" in the event name",
-   "evidence": ""
-  },
-  {
-   "title": "Warren Weekly",
-   "start": "2026-12-10T01:00:00+00:00",
-   "end": "2026-12-10T02:00:00+00:00",
-   "location": "Warren Great Room",
-   "organization": "Warren College",
-   "url": "https://anchorlink.vanderbilt.edu/event/12604903",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
-  {
-   "title": "Zeppos A-Z",
-   "start": "2026-12-10T01:00:00+00:00",
-   "end": "2026-12-10T02:00:00+00:00",
-   "location": "Zeppos Great Room",
-   "organization": "Nicholas S. Zeppos Residential College",
-   "url": "https://anchorlink.vanderbilt.edu/event/12584986",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
-  {
-   "title": "Roth Remix",
-   "start": "2026-12-10T01:00:00+00:00",
-   "end": "2026-12-10T02:00:00+00:00",
-   "location": "Rothschild Great Room",
-   "organization": "Rothschild College",
-   "url": "https://anchorlink.vanderbilt.edu/event/12587467",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
-  {
-   "title": "Bronson Breaks!",
-   "start": "2026-12-10T02:00:00+00:00",
-   "end": "2026-12-10T03:00:00+00:00",
-   "location": "Bronson Courtyard",
-   "organization": "E. Bronson Ingram College",
-   "url": "https://anchorlink.vanderbilt.edu/event/12608100",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
-  {
-   "title": "East Exchange",
-   "start": "2026-12-10T02:30:00+00:00",
-   "end": "2026-12-10T03:30:00+00:00",
-   "location": "East House Lobby",
-   "organization": "East House",
-   "url": "https://anchorlink.vanderbilt.edu/event/12703024",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
-  {
-   "title": "Crawford Connect",
-   "start": "2026-12-10T02:30:00+00:00",
-   "end": "2026-12-10T03:30:00+00:00",
-   "location": "Crawford House Lobby",
-   "organization": "Crawford House",
-   "url": "https://anchorlink.vanderbilt.edu/event/12695175",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
-  {
-   "title": "Hankerings",
-   "start": "2026-12-10T02:30:00+00:00",
-   "end": "2026-12-10T03:30:00+00:00",
-   "location": "Hank House Lobby",
-   "organization": "Hank Ingram House",
-   "url": "https://anchorlink.vanderbilt.edu/event/12695718",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
-  {
-   "title": "Christmas Celebration with the Center for Spiritual and Religious Life",
-   "start": "2026-12-10T02:30:00+00:00",
-   "end": "2026-12-10T03:30:00+00:00",
-   "location": "North House Faculty Apartment 310",
-   "organization": "North House & Center for Spiritual and Religious Life",
-   "url": "https://anchorlink.vanderbilt.edu/event/13012062",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
-  {
-   "title": "Northern Lights",
-   "start": "2026-12-10T02:30:00+00:00",
-   "end": "2026-12-10T03:30:00+00:00",
-   "location": "Prof. Finch's Apartment or North House Lobby",
-   "organization": "North House",
-   "url": "https://anchorlink.vanderbilt.edu/event/12656160",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
-  {
-   "title": "Living Memorial",
-   "start": "2026-12-10T02:30:00+00:00",
-   "end": "2026-12-10T03:30:00+00:00",
-   "location": "Memorial 3rd Floor Lobby",
-   "organization": "Memorial House",
-   "url": "https://anchorlink.vanderbilt.edu/event/12680950",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
-  {
-   "title": "Stam Jam",
-   "start": "2026-12-10T02:30:00+00:00",
-   "end": "2026-12-10T03:30:00+00:00",
-   "location": "Stambaugh House Lobby",
-   "organization": "Stambaugh House",
-   "url": "https://anchorlink.vanderbilt.edu/event/12656211",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
   {
    "title": "Academic Wellbeing Drop-In",
    "start": "2026-12-10T18:00:00+00:00",
@@ -288,6 +46,17 @@
    "evidence": ""
   },
   {
+   "title": "Midnight Breakfast Pop-Up!",
+   "start": "2026-12-11T04:30:00+00:00",
+   "end": "2026-12-11T07:00:00+00:00",
+   "location": "Rand Dining Hall",
+   "organization": "VPB's Late Night Programming Committee & Vanderbilt Campus Dining",
+   "url": "https://anchorlink.vanderbilt.edu/event/13023790",
+   "confidence": "likely",
+   "reason": "\"Breakfast\" in the event name",
+   "evidence": ""
+  },
+  {
    "title": "Blakemore Study Snacks",
    "start": "2026-12-11T20:00:00+00:00",
    "end": "2026-12-11T23:00:00+00:00",
@@ -321,6 +90,17 @@
    "evidence": ""
   },
   {
+   "title": "Brewin' Through Finals",
+   "start": "2026-12-14T15:00:00+00:00",
+   "end": "2026-12-14T17:00:00+00:00",
+   "location": "Morgan Lounge",
+   "organization": "Highland Quadrangle",
+   "url": "https://anchorlink.vanderbilt.edu/event/13024689",
+   "confidence": "maybe",
+   "reason": "mentions \"coffee\"",
+   "evidence": "Stop by Morgan Lounge on December 14 from 9–11 AM to grab a cup of coffee, recharge, and start your study day strong."
+  },
+  {
    "title": "Mateando Mondays",
    "start": "2026-12-14T22:00:00+00:00",
    "end": "2026-12-14T23:00:00+00:00",
@@ -341,6 +121,17 @@
    "confidence": "maybe",
    "reason": "mentions \"coffee\"",
    "evidence": "Practice your Portuguese with Professor Benjamin Legg in Furman Hall with coffee and snacks."
+  },
+  {
+   "title": "The Final Countdown: A Cozy Night Before Finals",
+   "start": "2026-12-15T21:00:00+00:00",
+   "end": "2026-12-15T22:00:00+00:00",
+   "location": "Village Courtyard",
+   "organization": "HRE at the Village at Vanderbilt",
+   "url": "https://anchorlink.vanderbilt.edu/event/13024193",
+   "confidence": "confirmed",
+   "reason": "Free Food perk on AnchorLink",
+   "evidence": ""
   },
   {
    "title": "Warm Winter Snacks",
