@@ -1,60 +1,16 @@
 {
- "updated": "2026-12-10T13:02:19+00:00",
+ "updated": "2026-12-11T13:02:12+00:00",
  "events": [
   {
-   "title": "Academic Wellbeing Drop-In",
-   "start": "2026-12-10T18:00:00+00:00",
-   "end": "2026-12-10T20:00:00+00:00",
-   "location": "Center for Student Wellbeing Classroom",
-   "organization": "Center for Student Wellbeing & Student Care Network & Arts and Sciences: Beyond The Core",
-   "url": "https://anchorlink.vanderbilt.edu/event/12514614",
+   "title": "CRA End-of-Semester Wellness Event",
+   "start": "2026-12-11T16:30:00+00:00",
+   "end": "2026-12-11T17:30:00+00:00",
+   "location": "Mayborn 122N",
+   "organization": "The Community Research and Action (CRA) Student Association",
+   "url": "https://anchorlink.vanderbilt.edu/event/13025698",
    "confidence": "maybe",
-   "reason": "mentions \"Cookies\"",
-   "evidence": "Wednesdays include Cookies & Confidence, where students can trade the story of a recent win for a cookie."
-  },
-  {
-   "title": "Buchanan Library Fellowship Celebration of Learning",
-   "start": "2026-12-10T22:00:00+00:00",
-   "end": "2026-12-10T23:30:00+00:00",
-   "location": "Central Library Community Room",
-   "organization": "Vanderbilt University Libraries",
-   "url": "https://anchorlink.vanderbilt.edu/event/12992215",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
-  {
-   "title": "MHI & MPI Graduate Student Association Holiday Party",
-   "start": "2026-12-10T22:00:00+00:00",
-   "end": "2026-12-11T00:00:00+00:00",
-   "location": "Langford Auditorium Lobby",
-   "organization": "MHI & MPI Graduate Student Association & Graduate Student Council",
-   "url": "https://anchorlink.vanderbilt.edu/event/12993460",
-   "confidence": "likely",
-   "reason": "mentions \"Enjoy delicious food\"",
-   "evidence": "Enjoy delicious food, festive treats, holiday-themed trivia, and fun activities while connecting with fellow graduate students from across labs and programs."
-  },
-  {
-   "title": "Pride Crafts Social",
-   "start": "2026-12-11T01:00:00+00:00",
-   "end": "2026-12-11T02:00:00+00:00",
-   "location": "K.C. Potter Center",
-   "organization": "Vanderbilt Pride Serve",
-   "url": "https://anchorlink.vanderbilt.edu/event/12994320",
-   "confidence": "confirmed",
-   "reason": "Free Food perk on AnchorLink",
-   "evidence": ""
-  },
-  {
-   "title": "Midnight Breakfast Pop-Up!",
-   "start": "2026-12-11T04:30:00+00:00",
-   "end": "2026-12-11T07:00:00+00:00",
-   "location": "Rand Dining Hall",
-   "organization": "VPB's Late Night Programming Committee & Vanderbilt Campus Dining",
-   "url": "https://anchorlink.vanderbilt.edu/event/13023790",
-   "confidence": "likely",
-   "reason": "\"Breakfast\" in the event name",
-   "evidence": ""
+   "reason": "mentions \"treats\"",
+   "evidence": ", face masks, essential oils, crafting, puzzles) and treats (e."
   },
   {
    "title": "Blakemore Study Snacks",
